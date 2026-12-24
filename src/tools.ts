@@ -5,9 +5,9 @@ import catalog from './data/catalog.json' with { type: 'json' };
 import history from './data/history.json' with { type: 'json' };
 import guides from './data/guides.json' with { type: 'json' };
 import diagnosis from './data/diagnosis.json' with { type: 'json' };
+import { id, query, matchesTerms, matchesPrice, productOf, page } from './query.js';
 
-const id = z.string().max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-const requiredOffer = z.strictObject({ offerId: id });
+export type Offer = (typeof catalog.items)[number];
 function response(data: Record<string, unknown>, isError = false) {
   return { content: [{ type: 'text' as const, text: JSON.stringify(data) }], structuredContent: data, ...(isError ? { isError } : {}) };
 }
@@ -15,9 +15,9 @@ const notFound = () => response({ status: 'NOT_FOUND' }, true);
 const found = (items: unknown[]) => response({ status: 'OK', dataVersion: 1, items });
 
 export function registerTools(server: McpServer) {
-  server.registerTool('get_subscription_prices', { description: 'Look up a reference subscription price by offer ID (integer minor units, not a live checkout quote).', inputSchema: requiredOffer }, ({ offerId }) => {
-    const items = catalog.items.filter(item => item.id === offerId);
-    return items.length ? found(items) : notFound();
+  server.registerTool('get_subscription_prices', { description: 'Filter reference prices by offer, product, plan, region, exact subscription term and inclusive CNY minor-unit bounds. Not live checkout.', inputSchema: query }, q => {
+    const items = catalog.items.filter(row => matchesTerms(row, q) && matchesPrice(row.price, row.currency, q)).map(row => ({ ...row, product: productOf(row.plan) }));
+    return items.length ? response({ status: 'OK', dataVersion: 1, ...page(items, q) }) : notFound();
   });
   server.registerTool('compare_plans', { description: 'Compare 2–10 distinct offer IDs; no ranking across different or unknown commercial terms.', inputSchema: z.strictObject({ offerIds: z.array(id).min(2).max(10).refine(ids => new Set(ids).size === ids.length) }) }, ({ offerIds }) => {
     const items = offerIds.map(key => catalog.items.find(item => item.id === key));
@@ -32,9 +32,14 @@ export function registerTools(server: McpServer) {
     return response({ status: 'OK', dataVersion: 1, comparable, items,
       priceSpreadMinor: comparable ? Math.max(...items.map(item => item!.price!)) - Math.min(...items.map(item => item!.price!)) : null });
   });
-  server.registerTool('get_price_history', { description: 'Read recorded price observations for one offer ID; not live stock or current checkout terms.', inputSchema: requiredOffer }, ({ offerId }) => {
-    const items = history.items.filter(item => item.id === offerId);
-    return items.length ? found(items) : notFound();
+  server.registerTool('get_price_history', { description: 'Filter recorded prices; offer terms use the catalog, price bounds apply to individual observations.', inputSchema: query }, q => {
+    const eligible = new Map(catalog.items.filter(row => matchesTerms(row, q)).map(row => [row.id, row]));
+    const items = history.items.flatMap(({ id, currency, source, detailUrl, observations }) => {
+      const offer = eligible.get(id);
+      const matching = observations.filter(row => matchesPrice(row.price, currency, q));
+      return offer && matching.length ? [{ id, currency, source, detailUrl, observations: matching, product: productOf(offer.plan) }] : [];
+    });
+    return items.length ? response({ status: 'OK', dataVersion: 1, ...page(items, q) }) : notFound();
   });
   server.registerTool('calculate_subscription_cost', { description: 'Estimate a constant monthly CNY amount over 1–60 months, excluding taxes, fees and FX.', inputSchema: z.strictObject({ monthlyCny: z.string().max(16), months: z.number().int().min(1).max(60) }) }, ({ monthlyCny, months }) => {
     const monthlyMinor = parseMonthlyCnyMinor(monthlyCny);
