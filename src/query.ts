@@ -2,16 +2,17 @@ import { z } from 'zod';
 import type { Offer } from './source.js';
 
 export const id = z.string().max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+export const strictInput = <T extends z.ZodRawShape>(shape: T) => z.strictObject(shape, { error: 'Unexpected input fields.' });
 export const plans = {
   plus: 'chatgpt', pro100: 'chatgpt', pro200: 'chatgpt', pro500: 'chatgpt', go: 'chatgpt',
   codex: 'codex', 'gemini-pro': 'gemini', 'gemini-ultra': 'gemini', 'gro-plus': 'gro', 'gro-premium': 'gro',
 } as const;
 export const plan = z.enum(Object.keys(plans) as (keyof typeof plans)[]);
 export const region = z.enum(['PH', 'US', 'SE', 'CL', 'EG', 'MULTI', 'GLOBAL', 'UNKNOWN']);
-export const duration = z.strictObject({ unit: z.enum(['DAY', 'MONTH', 'YEAR']), amount: z.number().int().min(1).max(3660) });
+export const duration = strictInput({ unit: z.enum(['DAY', 'MONTH', 'YEAR']), amount: z.number().int().min(1).max(3660) });
 export const minor = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER);
 const paging = { limit: z.number().int().min(1).max(20).default(10), offset: z.number().int().min(0).max(1000).default(0) };
-export const query = z.strictObject({
+export const query = strictInput({
   offerId: id.optional(), product: z.enum(['chatgpt', 'codex', 'gemini', 'gro']).optional(), plan: plan.optional(),
   region: region.optional(), duration: duration.optional(), currency: z.literal('CNY').optional(),
   minPriceMinor: minor.optional(), maxPriceMinor: minor.optional(), ...paging,

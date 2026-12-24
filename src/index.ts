@@ -5,7 +5,7 @@ import { registerTools } from './tools.js';
 serveStdio(() => {
   const server = new McpServer(
     { name: 'ai-subscription-mcp', version: '0.1.0' },
-    { capabilities: { tools: { listChanged: false } } },
+    { capabilities: { tools: { listChanged: false } }, maxToolInputElements: 32 },
   );
   registerTools(server);
   return server;
