@@ -1,0 +1,177 @@
+{
+  "dataVersion": 1,
+  "items": [
+    {
+      "slug": "account-safety",
+      "title": "购买 ChatGPT 会员时如何保护账号安全？",
+      "summary": "不要向卖家、陌生客服或代充页面提供密码、验证码、Session、Cookie、API 密钥或其他登录凭据。遇到索取凭据或远程控制的要求，停止交易。",
+      "relatedProductIds": [],
+      "updatedAt": "2026-12-22T03:39:03Z",
+      "sources": [
+        {
+          "title": "OpenAI 帮助中心：账号警告、暂停与安全说明",
+          "url": "https://help.openai.com/en/articles/10562188-openai-account-warnings-safety-suspensions-and-closures",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        },
+        {
+          "title": "OpenAI 帮助中心：账号安全和会话管理",
+          "url": "https://help.openai.com/en/articles/8304786-keeping-your-openai-account-secure",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        },
+        {
+          "title": "OpenAI 帮助中心：账号共享政策",
+          "url": "https://help.openai.com/en/articles/10471989-openai-account-sharing-policy",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        }
+      ],
+      "detailUrl": "https://www.reisun.cn/ai/guides/account-safety",
+      "sourcePath": "src/data/catalog/guides/account-safety.md",
+      "sourceSha256": "4584426a6728af2f5736e976aa61c8a75f1889c85413ca70359a5303791640be"
+    },
+    {
+      "slug": "arrival-support",
+      "title": "ChatGPT Plus 充值后未到账怎么办？",
+      "summary": "先不要再付款。确认订单是待支付、处理中还是已完成，再用购买时的 ChatGPT 账号查看套餐。仍未显示 Plus，就找原扣款渠道或外部交易方处理。",
+      "relatedProductIds": [],
+      "updatedAt": "2026-12-22T03:39:03Z",
+      "sources": [
+        {
+          "title": "OpenAI 帮助中心：订阅访问与账号变更排查",
+          "url": "https://help.openai.com/en/articles/20001056-troubleshooting-chatgpt-subscription-access-and-account-changes",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        },
+        {
+          "title": "OpenAI 帮助中心：联系支持",
+          "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        }
+      ],
+      "detailUrl": "https://www.reisun.cn/ai/guides/arrival-support",
+      "sourcePath": "src/data/catalog/guides/arrival-support.md",
+      "sourceSha256": "814bb77e4f0b286896153f0e2619ebf5efeb29885716cf8fd25092858ce275a0"
+    },
+    {
+      "slug": "compare-pro-tiers",
+      "title": "ChatGPT Plus、Pro100、Pro200、Pro500 怎么选？",
+      "summary": "Plus 能完成日常任务就先不升档。经常因额度中断工作，可先评估 Pro100；需要更多周用量或特定模型的 Ultrafast，再比较 Pro200 和 Pro500。",
+      "relatedProductIds": [],
+      "updatedAt": "2026-12-22T04:37:56Z",
+      "sources": [
+        {
+          "title": "OpenAI 帮助中心：ChatGPT Plus 的月费与用量",
+          "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        },
+        {
+          "title": "OpenAI 帮助中心：ChatGPT Pro 各档价格与权益",
+          "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        },
+        {
+          "title": "OpenAI 帮助中心：ChatGPT Go 与计费周期",
+          "url": "https://help.openai.com/en/articles/11989085-what-is-chatgpt-go",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        },
+        {
+          "title": "ChatGPT Learn：Codex 用量、点数与 API 计费",
+          "url": "https://learn.chatgpt.com/docs/pricing",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        },
+        {
+          "title": "OpenAI 帮助中心：各套餐的 Codex 使用资格",
+          "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+          "checkedAt": "2026-12-22T04:37:56Z"
+        },
+        {
+          "title": "Google One：Google AI 方案及权益",
+          "url": "https://one.google.com/about/google-ai-plans/",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        }
+      ],
+      "detailUrl": "https://www.reisun.cn/ai/guides/compare-pro-tiers",
+      "sourcePath": "src/data/catalog/guides/compare-pro-tiers.md",
+      "sourceSha256": "1b0a70ff2959d46871343488e445fd8a91cb2cbddc69d144f13a1b36af5018ef"
+    },
+    {
+      "slug": "first-purchase-renewal",
+      "title": "ChatGPT Plus 首次充值与续费有什么区别？",
+      "summary": "第一次开通、已经到期和仍在有效期的账号不能套用同一购买条件。先查原扣款渠道和订阅状态，再确认目标商品接受哪类账号。",
+      "relatedProductIds": [],
+      "updatedAt": "2026-12-22T03:39:03Z",
+      "sources": [
+        {
+          "title": "OpenAI 帮助中心：避免跨平台重复扣款",
+          "url": "https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        },
+        {
+          "title": "OpenAI 帮助中心：取消 ChatGPT 订阅与账期",
+          "url": "https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        }
+      ],
+      "detailUrl": "https://www.reisun.cn/ai/guides/first-purchase-renewal",
+      "sourcePath": "src/data/catalog/guides/first-purchase-renewal.md",
+      "sourceSha256": "64d28cb69bac76f28b4103ffce13c71226320ccedaa61ceae9e92dbb0a5bccf5"
+    },
+    {
+      "slug": "philippines-vs-us",
+      "title": "ChatGPT Plus 菲律宾和美国有什么区别？价格、购买条件与续费对比",
+      "summary": "菲律宾区样本有个人账号充值和卡密，美国区样本为 iOS 月卡。先确认账号资格与原扣款渠道，再看下表的人民币标价和月度、年度估算差额。",
+      "relatedProductIds": [],
+      "updatedAt": "2026-12-22T03:39:03Z",
+      "sources": [
+        {
+          "title": "OpenAI 帮助中心：支持国家和地区",
+          "url": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        },
+        {
+          "title": "OpenAI 帮助中心：不支持地区和支付方式",
+          "url": "https://help.openai.com/en/articles/9131992-chatgpt-and-api-services-in-unsupported-countries-and-territories",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        },
+        {
+          "title": "OpenAI 帮助中心：避免跨平台重复扣款",
+          "url": "https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        }
+      ],
+      "detailUrl": "https://www.reisun.cn/ai/guides/philippines-vs-us",
+      "sourcePath": "src/data/catalog/guides/philippines-vs-us.md",
+      "sourceSha256": "6fa72f44a28fef156a4957d2b33e3346a62fb1a1092770d4d7a45a9e0fbece14"
+    },
+    {
+      "slug": "price-differences",
+      "title": "ChatGPT Plus 充值为什么有的 110 元，有的 130 元以上？",
+      "summary": "这批人民币样本的地区和交付渠道不同，例如菲律宾区个人账号充值与美国区 iOS 月卡。看得到标价差异，但快照不能证明差价来自哪项费用。",
+      "relatedProductIds": [],
+      "updatedAt": "2026-12-22T03:39:03Z",
+      "sources": [
+        {
+          "title": "OpenAI 帮助中心：ChatGPT 与 API 的账单管理",
+          "url": "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        },
+        {
+          "title": "OpenAI 帮助中心：多币种结算与本地价格",
+          "url": "https://help.openai.com/en/articles/10421635-multicurrency-billing",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        },
+        {
+          "title": "OpenAI 帮助中心：ChatGPT Plus 的月费与用量",
+          "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        },
+        {
+          "title": "OpenAI 帮助中心：ChatGPT Go 与计费周期",
+          "url": "https://help.openai.com/en/articles/11989085-what-is-chatgpt-go",
+          "checkedAt": "2026-12-22T03:44:18Z"
+        }
+      ],
+      "detailUrl": "https://www.reisun.cn/ai/guides/price-differences",
+      "sourcePath": "src/data/catalog/guides/price-differences.md",
+      "sourceSha256": "c55db0b00b1407382b9be296d3e0d02036ca5926d37dae106fcc0f17630cd800"
+    }
+  ]
+}

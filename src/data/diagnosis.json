@@ -1,0 +1,927 @@
+{
+  "dataVersion": 1,
+  "items": [
+    {
+      "id": "card-declined",
+      "category": "payment",
+      "categoryLabel": "会员支付失败",
+      "symptom": "结账提示银行卡付款被拒",
+      "appliesTo": "ChatGPT 网页直购，银行卡付款",
+      "possibleCause": "账单信息不匹配、余额不足，或发卡行拦截该笔线上交易。",
+      "steps": [
+        "在官方结账页核对账单地址和有效期，在银行端核对余额与交易记录。",
+        "若银行记录显示拒绝，向发卡行确认原因。若已有扣款或订单状态不明，先核对账单，不重复尝试。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：银行卡支付被拒",
+          "url": "https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined"
+        }
+      ],
+      "escalation": {
+        "instruction": "银行查不到交易且错误持续时，请让 OpenAI 核查结账问题。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "开通与续费指南",
+        "url": "https://www.reisun.cn/ai/guides/first-purchase-renewal"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-card-declined",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "card-authentication",
+      "category": "payment",
+      "categoryLabel": "会员支付失败",
+      "symptom": "结账卡在 3D Secure 验证",
+      "appliesTo": "ChatGPT 网页结账出现银行身份验证提示",
+      "possibleCause": "验证窗口没有打开，或发卡行尚未完成该笔交易的验证。",
+      "steps": [
+        "确认浏览器允许当前官方结账流程打开验证窗口。",
+        "只在银行官方提示中完成验证，不在验证过程中刷新结账页；未见验证窗口或仍然失败时，先核对是否扣款。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：银行卡支付被拒",
+          "url": "https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined"
+        }
+      ],
+      "escalation": {
+        "instruction": "联系发卡行检查验证。如果银行确认没有拦截但仍失败，请联系 OpenAI。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "账号安全指南",
+        "url": "https://www.reisun.cn/ai/guides/account-safety"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-card-authentication",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "payment-region",
+      "category": "payment",
+      "categoryLabel": "会员支付失败",
+      "symptom": "结账提示地区或发卡地不受支持",
+      "appliesTo": "ChatGPT 网页直购，地区资格校验",
+      "possibleCause": "所在地或发卡行所在地不在官方支持范围。",
+      "steps": [
+        "从官方帮助页打开支持地区名单，分别核对实际所在地和发卡地。",
+        "不符合条件就停止购买，不改填资料或尝试绕过限制。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：银行卡支付被拒",
+          "url": "https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined"
+        }
+      ],
+      "escalation": {
+        "instruction": "两项都符合却持续收到同样提示时，请联系 OpenAI 核对资格。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "地区与购买条件指南",
+        "url": "https://www.reisun.cn/ai/guides/philippines-vs-us"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-payment-region",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "switch-billing-channel",
+      "category": "duplicate",
+      "categoryLabel": "重复订阅",
+      "symptom": "原订阅还有效，想改用另一个付款渠道",
+      "appliesTo": "ChatGPT 网页、App Store 与 Google Play 之间切换",
+      "possibleCause": "另一渠道的新订阅不会自动取消原渠道的订阅。",
+      "steps": [
+        "在原渠道确认正在生效的订阅、续费状态和结束日期。",
+        "确需改换渠道时，从原渠道关闭续费并等到已付费周期结束，再考虑新订阅。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：避免跨渠道重复扣款",
+          "url": "https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web"
+        }
+      ],
+      "escalation": {
+        "instruction": "找不到原订阅时，先用收据识别渠道；网页账单不明时请联系 OpenAI。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "开通与续费指南",
+        "url": "https://www.reisun.cn/ai/guides/first-purchase-renewal"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-switch-billing-channel",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "store-linked-account",
+      "category": "duplicate",
+      "categoryLabel": "重复订阅",
+      "symptom": "商店提示订阅已关联另一 ChatGPT 账号",
+      "appliesTo": "ChatGPT iOS 或 Android 应用内购买",
+      "possibleCause": "商店账号已与另一个 ChatGPT 账号的订阅绑定；重装应用不会改变归属。",
+      "steps": [
+        "先用付款时的商店账号查看订阅，再登录购买时的 ChatGPT 账号。",
+        "如要找回既有订阅，不要在当前账号另买一份；恢复购买不会转移权益。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：排查订阅归属与账号切换",
+          "url": "https://help.openai.com/en/articles/20001056-troubleshooting-chatgpt-subscription-access-and-account-changes"
+        }
+      ],
+      "escalation": {
+        "instruction": "无法找回原 ChatGPT 账号或已扣款但查不到归属时，请联系 OpenAI。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "到账确认与售后指南",
+        "url": "https://www.reisun.cn/ai/guides/arrival-support"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-store-linked-account",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "two-paid-orders",
+      "category": "duplicate",
+      "categoryLabel": "重复订阅",
+      "symptom": "看到两笔 ChatGPT 扣款",
+      "appliesTo": "疑似跨渠道或跨账号重复扣款",
+      "possibleCause": "可能有两条独立订阅；两条记录本身不能确定是同笔订阅重复扣费。",
+      "steps": [
+        "比对每笔已付款订单的日期、金额和收据渠道，并分别查看对应账号的订阅状态。",
+        "如确认有不需要的订阅，在其原付款渠道关闭续费。取消不会自动退款。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：避免跨渠道重复扣款",
+          "url": "https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web"
+        },
+        {
+          "title": "OpenAI：按订阅渠道申请退款",
+          "url": "https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription"
+        }
+      ],
+      "escalation": {
+        "instruction": "App Store 订单向 Apple 核查；网页或 Google Play 的 ChatGPT 退款按 OpenAI 的渠道说明申请。",
+        "title": "OpenAI：按订阅渠道申请退款",
+        "url": "https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription"
+      },
+      "guide": {
+        "title": "到账确认与售后指南",
+        "url": "https://www.reisun.cn/ai/guides/arrival-support"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-two-paid-orders",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "web-purchase-still-free",
+      "category": "arrival",
+      "categoryLabel": "订阅未到账",
+      "symptom": "网页已扣款，但 ChatGPT 仍显示免费版",
+      "appliesTo": "ChatGPT 网页直购，已有付款记录",
+      "possibleCause": "当前登录的账号可能不是购买时的 ChatGPT 账号；账单邮箱和登录邮箱也可能不同。",
+      "steps": [
+        "在网页设置的账单页查看订阅和发票，并在账号设置核对登录身份。",
+        "确认原登录方式和账号后再切回原账号，不要为了验证而再次付款。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：Plus 账单与权益排查",
+          "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
+        },
+        {
+          "title": "OpenAI：排查订阅归属与账号切换",
+          "url": "https://help.openai.com/en/articles/20001056-troubleshooting-chatgpt-subscription-access-and-account-changes"
+        }
+      ],
+      "escalation": {
+        "instruction": "原账号仍是免费版时，请通过 OpenAI 官方支持核对订单与权益。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "到账确认与售后指南",
+        "url": "https://www.reisun.cn/ai/guides/arrival-support"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-web-purchase-still-free",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "restore-app-store",
+      "category": "arrival",
+      "categoryLabel": "订阅未到账",
+      "symptom": "App Store 订阅有效，但 iOS 应用没有显示权益",
+      "appliesTo": "在 Apple App Store 购买的 ChatGPT 订阅",
+      "possibleCause": "应用尚未识别已有购买，或当前账号与购买时的账号不一致。",
+      "steps": [
+        "核对原 Apple 账号和原 ChatGPT 账号。",
+        "在 ChatGPT iOS 设置中选“恢复购买”；若未看到，先打开“账号”。不要为恢复权益重新下单。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：排查订阅归属与账号切换",
+          "url": "https://help.openai.com/en/articles/20001056-troubleshooting-chatgpt-subscription-access-and-account-changes"
+        }
+      ],
+      "escalation": {
+        "instruction": "使用原账号恢复后仍无权益时，请联系 OpenAI；如果 Apple 端没有购买记录，先与 Apple 核对。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "到账确认与售后指南",
+        "url": "https://www.reisun.cn/ai/guides/arrival-support"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-restore-app-store",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "play-active-free",
+      "category": "arrival",
+      "categoryLabel": "订阅未到账",
+      "symptom": "Google Play 订阅有效，但 ChatGPT 仍显示免费版",
+      "appliesTo": "Google Play 购买的 ChatGPT 订阅",
+      "possibleCause": "Google Play 付款账号和 ChatGPT 登录账号是两种身份，邮箱不一定相同。",
+      "steps": [
+        "切换到购买时的 Google 账号，在 Google Play 确认订阅有效。",
+        "用购买时的 ChatGPT 账号登录并查看套餐；不要重新付款。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：排查订阅归属与账号切换",
+          "url": "https://help.openai.com/en/articles/20001056-troubleshooting-chatgpt-subscription-access-and-account-changes"
+        }
+      ],
+      "escalation": {
+        "instruction": "两边都确认无误但权益仍缺失时，请联系 OpenAI。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "到账确认与售后指南",
+        "url": "https://www.reisun.cn/ai/guides/arrival-support"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-play-active-free",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "web-renewal-invoice",
+      "category": "renewal",
+      "categoryLabel": "续费失败",
+      "symptom": "已更新付款方式，但网页续费仍未成功",
+      "appliesTo": "ChatGPT Plus 或 Pro 网页直购续费",
+      "possibleCause": "付款方式已更新不代表之前未结的续费账单已支付。",
+      "steps": [
+        "打开原账号的账单页，查看续费账单是否未结、已付或作废。",
+        "仅对待支付的账单按官方付款提示操作；回来核对同一张账单，已付或作废的账单不重试。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：排查 Plus 或 Pro 续费付款",
+          "url": "https://help.openai.com/en/articles/7242622-troubleshooting-chatgpt-plus-or-pro-renewal-payments"
+        },
+        {
+          "title": "OpenAI：银行卡支付被拒",
+          "url": "https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined"
+        }
+      ],
+      "escalation": {
+        "instruction": "银行确认有扣款但账单不一致时，请联系 OpenAI 核查，不重复支付。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "开通与续费指南",
+        "url": "https://www.reisun.cn/ai/guides/first-purchase-renewal"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-web-renewal-invoice",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "apple-retries-renewal",
+      "category": "renewal",
+      "categoryLabel": "续费失败",
+      "symptom": "Apple 续费失败，应用内看起来已失效",
+      "appliesTo": "App Store 管理的 ChatGPT 续费",
+      "possibleCause": "Apple 可能仍在重试扣款；ChatGPT 内显示失效并不等于 App Store 已取消。",
+      "steps": [
+        "在 iOS 设置打开原 Apple 账号的订阅与付款信息，核对订阅及未结订单。",
+        "需要保留原订阅时，按 Apple 提示处理付款问题，然后在 Apple 核对是否恢复；不要先到另一渠道开通。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：避免跨渠道重复扣款",
+          "url": "https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web"
+        },
+        {
+          "title": "Apple：处理 App Store 未结账单",
+          "url": "https://support.apple.com/en-us/118284"
+        }
+      ],
+      "escalation": {
+        "instruction": "未结账单或续费状态仍无法确认时，请联系 Apple 支持。",
+        "title": "Apple：处理 App Store 未结账单",
+        "url": "https://support.apple.com/en-us/118284"
+      },
+      "guide": {
+        "title": "开通与续费指南",
+        "url": "https://www.reisun.cn/ai/guides/first-purchase-renewal"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-apple-retries-renewal",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "play-renewal-declined",
+      "category": "renewal",
+      "categoryLabel": "续费失败",
+      "symptom": "Google Play 提示订阅付款方式需要更新",
+      "appliesTo": "Google Play 管理的 ChatGPT 自动续费",
+      "possibleCause": "原付款方式被拒、过期或余额不足，导致续费没有完成。",
+      "steps": [
+        "在扣款的 Google 账号内打开 Google Play 的订阅列表，找到 ChatGPT。",
+        "在该订阅内按提示更新付款方式，然后回到同一条订阅核对最终状态。"
+      ],
+      "sources": [
+        {
+          "title": "Google Play：排查订阅付款",
+          "url": "https://support.google.com/googleplay/answer/9818348?hl=en"
+        }
+      ],
+      "escalation": {
+        "instruction": "付款或扣款状态仍不一致时，通过 Google Play 帮助页的“联系我们”核查。",
+        "title": "Google Play：排查订阅付款",
+        "url": "https://support.google.com/googleplay/answer/9818348?hl=en"
+      },
+      "guide": {
+        "title": "开通与续费指南",
+        "url": "https://www.reisun.cn/ai/guides/first-purchase-renewal"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-play-renewal-declined",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "new-device-free",
+      "category": "membership",
+      "categoryLabel": "会员状态异常",
+      "symptom": "旧设备有会员，新设备却显示免费版",
+      "appliesTo": "在另一台设备使用现有 ChatGPT 订阅",
+      "possibleCause": "新设备使用了不同的 ChatGPT 账号，而不是已付费的账号。",
+      "steps": [
+        "在旧设备查看有权益的 ChatGPT 账号和登录方式。",
+        "用同一账号在新设备登录并核对套餐；不要为每台设备分别购买。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：避免跨渠道重复扣款",
+          "url": "https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web"
+        },
+        {
+          "title": "OpenAI：排查订阅归属与账号切换",
+          "url": "https://help.openai.com/en/articles/20001056-troubleshooting-chatgpt-subscription-access-and-account-changes"
+        }
+      ],
+      "escalation": {
+        "instruction": "确认同一账号、同一工作区仍显示不同套餐时，请联系 OpenAI 并说明受影响的客户端。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "账号安全指南",
+        "url": "https://www.reisun.cn/ai/guides/account-safety"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-new-device-free",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "wrong-workspace",
+      "category": "membership",
+      "categoryLabel": "会员状态异常",
+      "symptom": "切换工作区后看不到个人 Plus 或 Pro",
+      "appliesTo": "同一 ChatGPT 账号有个人空间和组织工作区",
+      "possibleCause": "当前查看的是组织工作区，不是个人套餐所在的个人工作区。",
+      "steps": [
+        "从 ChatGPT 账号菜单切回个人工作区。",
+        "在个人设置中核对当前套餐；如果缺的是组织功能，另向管理员核对组织权限。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：Plus 账单与权益排查",
+          "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
+        },
+        {
+          "title": "OpenAI：排查订阅归属与账号切换",
+          "url": "https://help.openai.com/en/articles/20001056-troubleshooting-chatgpt-subscription-access-and-account-changes"
+        }
+      ],
+      "escalation": {
+        "instruction": "个人工作区仍看不到已付款的权益时，请联系 OpenAI。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "到账确认与售后指南",
+        "url": "https://www.reisun.cn/ai/guides/arrival-support"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-wrong-workspace",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "canceled-but-active",
+      "category": "membership",
+      "categoryLabel": "会员状态异常",
+      "symptom": "已经取消续费，页面仍显示付费套餐",
+      "appliesTo": "常规取消 ChatGPT 个人订阅，不含退款提前结束等情况",
+      "possibleCause": "取消后通常仍可用完当前已付费账期；是否继续续费是另一项状态。",
+      "steps": [
+        "在原扣款渠道核对取消确认、续费状态和已付费周期的结束日期。",
+        "若结束日期未到且续费已关闭，不必重复取消。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：取消订阅与确认账期",
+          "url": "https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription"
+        }
+      ],
+      "escalation": {
+        "instruction": "取消后仍有新扣款时，先核对生效日期和其他账号；再找原渠道核查。",
+        "title": "OpenAI：取消订阅与确认账期",
+        "url": "https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription"
+      },
+      "guide": {
+        "title": "开通与续费指南",
+        "url": "https://www.reisun.cn/ai/guides/first-purchase-renewal"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-canceled-but-active",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "wrong-login-method",
+      "category": "login",
+      "categoryLabel": "账号登录异常",
+      "symptom": "登录提示身份验证方式错误",
+      "appliesTo": "ChatGPT 登录显示 Wrong authentication method 或相近提示",
+      "possibleCause": "正在使用未给该账号启用的登录方式。",
+      "steps": [
+        "用创建账号时使用的方式重新登录，例如用原来的 Google 或 Apple 账号继续。",
+        "使用过 Apple 隐藏邮件地址时，优先核对原 Apple 登录方式，不新建账号试探。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：排查 ChatGPT 登录问题",
+          "url": "https://help.openai.com/en/articles/7426629-why-cant-i-log-in-to-chatgpt"
+        }
+      ],
+      "escalation": {
+        "instruction": "原登录方式仍失败时，通过 OpenAI 官方支持处理，不发密码或验证码。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "账号安全指南",
+        "url": "https://www.reisun.cn/ai/guides/account-safety"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-wrong-login-method",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "email-code-not-arrived",
+      "category": "login",
+      "categoryLabel": "账号登录异常",
+      "symptom": "收不到登录验证码，或收到时已过期",
+      "appliesTo": "ChatGPT 通过邮件验证登录",
+      "possibleCause": "邮件被过滤、到达延迟，或查看了错误的邮箱。",
+      "steps": [
+        "确认能访问账号使用的邮箱，再检查垃圾邮件或隔离区。",
+        "从原登录页请求新验证码，只在官方登录页使用最新的一封，不转发验证码。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：排查 ChatGPT 登录问题",
+          "url": "https://help.openai.com/en/articles/7426629-why-cant-i-log-in-to-chatgpt"
+        }
+      ],
+      "escalation": {
+        "instruction": "企业邮箱隔离可请邮件管理员检查；仍不能验证时联系 OpenAI。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "账号安全指南",
+        "url": "https://www.reisun.cn/ai/guides/account-safety"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-email-code-not-arrived",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "lost-email-access",
+      "category": "login",
+      "categoryLabel": "账号登录异常",
+      "symptom": "原登录邮箱已无法访问，无法处理订阅",
+      "appliesTo": "ChatGPT 订阅账号的邮箱失效或无法恢复登录",
+      "possibleCause": "无法访问邮箱时，重新发送登录邮件也无法完成验证。",
+      "steps": [
+        "先使用邮箱服务商的官方账号恢复方式。",
+        "如果只需停止续费，App Store 或 Google Play 订阅可用原商店账号管理；网页扣款则按 OpenAI 官方取消说明求助。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：排查 ChatGPT 登录问题",
+          "url": "https://help.openai.com/en/articles/7426629-why-cant-i-log-in-to-chatgpt"
+        },
+        {
+          "title": "OpenAI：取消订阅与确认账期",
+          "url": "https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription"
+        }
+      ],
+      "escalation": {
+        "instruction": "网页订阅请联系 OpenAI；商店账号也无法访问时请联系 Apple 或 Google 恢复账号。不能保证恢复 ChatGPT 登录。",
+        "title": "OpenAI：取消订阅与确认账期",
+        "url": "https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription"
+      },
+      "guide": {
+        "title": "账号安全指南",
+        "url": "https://www.reisun.cn/ai/guides/account-safety"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-lost-email-access",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "refund-web",
+      "category": "refund",
+      "categoryLabel": "退款渠道",
+      "symptom": "网页订阅已扣款，不知道如何申请退款",
+      "appliesTo": "ChatGPT 个人订阅由网页直接扣款",
+      "possibleCause": "取消计划只停止续费，并未提交退款申请。",
+      "steps": [
+        "以发生扣款的 ChatGPT 账号登录。",
+        "在 OpenAI 帮助中心使用同一账号打开聊天入口，说明退款请求。先确认自己使用的是原付款账号。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：按订阅渠道申请退款",
+          "url": "https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription"
+        },
+        {
+          "title": "OpenAI：取消订阅与确认账期",
+          "url": "https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription"
+        }
+      ],
+      "escalation": {
+        "instruction": "聊天入口找不到订阅时，请按官方说明重新登录原账号后再联系支持。能否退款由官方审核。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "到账确认与售后指南",
+        "url": "https://www.reisun.cn/ai/guides/arrival-support"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-refund-web",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "refund-app-store",
+      "category": "refund",
+      "categoryLabel": "退款渠道",
+      "symptom": "App Store 扣款后想申请订阅退款",
+      "appliesTo": "Apple App Store 实际扣款的 ChatGPT 订单",
+      "possibleCause": "Apple 管理此渠道的退款；待处理的扣款可能还无法发起申请。",
+      "steps": [
+        "先用 Apple 收据确认购买所用的 Apple 账号。",
+        "从 Apple 帮助页进入“报告问题”，选择对应订单和退款原因。若扣款仍在待处理，先等待收据。"
+      ],
+      "sources": [
+        {
+          "title": "Apple：申请 App Store 退款",
+          "url": "https://support.apple.com/en-us/118223"
+        },
+        {
+          "title": "OpenAI：按订阅渠道申请退款",
+          "url": "https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription"
+        }
+      ],
+      "escalation": {
+        "instruction": "找不到订单或无法在线提交时，按 Apple 帮助页联系 Apple。提交不表示已批准。",
+        "title": "Apple：申请 App Store 退款",
+        "url": "https://support.apple.com/en-us/118223"
+      },
+      "guide": {
+        "title": "到账确认与售后指南",
+        "url": "https://www.reisun.cn/ai/guides/arrival-support"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-refund-app-store",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "refund-google-play",
+      "category": "refund",
+      "categoryLabel": "退款渠道",
+      "symptom": "Google Play 的 ChatGPT 扣款要退款",
+      "appliesTo": "Google Play 购买的 ChatGPT 个人订阅",
+      "possibleCause": "付款记录在 Google Play，但 OpenAI 的 ChatGPT 退款说明要求使用与扣款关联的 ChatGPT 账号申请。",
+      "steps": [
+        "在付款的 Google 账号下查找原已付款订单。金额为零的另一条记录不能证明已退款。",
+        "用对应的 ChatGPT 账号登录 OpenAI 帮助中心，在聊天入口按官方流程提出请求。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：按订阅渠道申请退款",
+          "url": "https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription"
+        }
+      ],
+      "escalation": {
+        "instruction": "帮助入口查不到付费记录时，请核对原账号后向 OpenAI 说明原始付费订单；不要重复提交或公开订单信息。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "到账确认与售后指南",
+        "url": "https://www.reisun.cn/ai/guides/arrival-support"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-refund-google-play",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "codex-usage-limit",
+      "category": "codex-usage",
+      "categoryLabel": "Codex 额度不足",
+      "symptom": "Codex 提示用量已达上限",
+      "appliesTo": "使用 ChatGPT 个人套餐登录 Codex，不是 API 账单",
+      "possibleCause": "已用完该时段套餐额度，或触发独立的模型或功能限制。",
+      "steps": [
+        "在 ChatGPT 设置的“用量”查看剩余额度和重置时间，并对照 Codex 的具体提示。",
+        "按实际触发的限制等待重置；不要把 API 余额当作订阅额度。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：使用 ChatGPT 套餐登录 Codex",
+          "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        }
+      ],
+      "escalation": {
+        "instruction": "超过显示的重置时间后，先检查是否仍受另一项限制；没有其他限制却仍不能使用，再联系 OpenAI。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "开通与续费指南",
+        "url": "https://www.reisun.cn/ai/guides/first-purchase-renewal"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-codex-usage-limit",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "codex-credits-missing",
+      "category": "codex-usage",
+      "categoryLabel": "Codex 额度不足",
+      "symptom": "已购买 Codex 点数，但余额未按预期增加",
+      "appliesTo": "从官方渠道购买的 ChatGPT 个人点数",
+      "possibleCause": "可能在其他账号或工作区查看余额，或点数同期已被符合条件的任务消耗。",
+      "steps": [
+        "登录购买点数的个人账号，核对用量页面余额。",
+        "在 Codex 桌面端“用量与账单 → 分析 → 点数历史”对照收据和同期用量；先不追加购买。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：个人点数的余额与消费记录",
+          "url": "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business"
+        },
+        {
+          "title": "OpenAI：使用 ChatGPT 套餐登录 Codex",
+          "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        }
+      ],
+      "escalation": {
+        "instruction": "仍有付费点数缺失或金额不符时，请通过 OpenAI 支持核对。第三方点数交易先找原渠道。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "到账确认与售后指南",
+        "url": "https://www.reisun.cn/ai/guides/arrival-support"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-codex-credits-missing",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "codex-business-budget",
+      "category": "codex-usage",
+      "categoryLabel": "Codex 额度不足",
+      "symptom": "Business 工作区有点数，Codex 仍不能继续",
+      "appliesTo": "支持工作区点数的 ChatGPT Business 工作区",
+      "possibleCause": "额外用量仍受成员支出上限和请求资格约束，有余额不代表每个成员都能使用。",
+      "steps": [
+        "先核对当前工作区、额度提示和重置时间。",
+        "请工作区所有者或管理员同时核对池余额与该成员的有效限额；个人点数不会提高组织限额。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：Business 点数与支出控制",
+          "url": "https://help.openai.com/en/articles/20001155-managing-credits-and-spend-controls-in-chatgpt-business"
+        },
+        {
+          "title": "OpenAI：个人点数的余额与消费记录",
+          "url": "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business"
+        }
+      ],
+      "escalation": {
+        "instruction": "需要调整额度或检查异常时，先找工作区管理员或所有者，由其按组织流程处理。",
+        "title": "OpenAI：Business 点数与支出控制",
+        "url": "https://help.openai.com/en/articles/20001155-managing-credits-and-spend-controls-in-chatgpt-business"
+      },
+      "guide": {
+        "title": "开通与续费指南",
+        "url": "https://www.reisun.cn/ai/guides/first-purchase-renewal"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-codex-business-budget",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "codex-reconnecting",
+      "category": "codex-network",
+      "categoryLabel": "Codex 重连与网络故障",
+      "symptom": "Codex 持续重连，多个设备也出现同类错误",
+      "appliesTo": "使用 OpenAI 服务的 Codex 网页、桌面或 CLI",
+      "possibleCause": "可能有影响对应组件的服务故障；也可能是共享网络问题。",
+      "steps": [
+        "记录发生时间，查看 OpenAI 状态页中对应的 Codex 组件及事件。",
+        "有匹配事件时等待官方更新；状态页无事件不代表你的连接正常，继续排查本机或网络，不把断线等同于额度不足。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：官方服务状态",
+          "url": "https://status.openai.com/"
+        },
+        {
+          "title": "OpenAI：ChatGPT 与 Codex 的网络建议",
+          "url": "https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps"
+        }
+      ],
+      "escalation": {
+        "instruction": "无匹配事件或事件关闭后仍持续失败时，将客户端名称、版本和脱敏错误交给 OpenAI。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "账号安全指南",
+        "url": "https://www.reisun.cn/ai/guides/account-safety"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-codex-reconnecting",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "codex-managed-network",
+      "category": "codex-network",
+      "categoryLabel": "Codex 重连与网络故障",
+      "symptom": "公司网络普通网页可开，Codex 流式响应始终连不上",
+      "appliesTo": "受企业代理、防火墙或安全网关管理的网络",
+      "possibleCause": "普通网页能打开不代表流式连接可用；WebSocket 握手可能被组织网络策略阻止。",
+      "steps": [
+        "确认错误是否只在该网络出现；仅在组织允许时，用获准的另一网络作对照。",
+        "把官方 Codex 网络要求和故障时间交给 IT 检查，不自行关闭防火墙或绕过网络策略。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：ChatGPT 与 Codex 的网络建议",
+          "url": "https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps"
+        }
+      ],
+      "escalation": {
+        "instruction": "由 IT 核查 WebSocket 握手；如果网络端排查后仍有问题，再由授权人员联系 OpenAI。",
+        "title": "OpenAI：ChatGPT 与 Codex 的网络建议",
+        "url": "https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps"
+      },
+      "guide": {
+        "title": "账号安全指南",
+        "url": "https://www.reisun.cn/ai/guides/account-safety"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-codex-managed-network",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "codex-stream-drops",
+      "category": "codex-network",
+      "categoryLabel": "Codex 重连与网络故障",
+      "symptom": "Codex 能连上，但响应中途或闲置后掉线",
+      "appliesTo": "Codex 流式响应已建立，间歇断开",
+      "possibleCause": "长连接可能被网关提前关闭；如果总在相近的闲置时长后掉线，值得检查超时策略。",
+      "steps": [
+        "记录一次失败的大致持续时间及是闲置后还是响应中断，不公开原始日志或配置。",
+        "若问题在受管网络出现，让 IT 按官方说明检查长连接超时和 WebSocket 消息限制。"
+      ],
+      "sources": [
+        {
+          "title": "OpenAI：ChatGPT 与 Codex 的网络建议",
+          "url": "https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps"
+        }
+      ],
+      "escalation": {
+        "instruction": "如获准的不同网络均能复现，请把脱敏错误、发生时间和客户端版本发给 OpenAI 官方支持。",
+        "title": "OpenAI：联系官方支持",
+        "url": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support"
+      },
+      "guide": {
+        "title": "账号安全指南",
+        "url": "https://www.reisun.cn/ai/guides/account-safety"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-codex-stream-drops",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "gemini-upgrade-not-visible",
+      "category": "gemini",
+      "categoryLabel": "Gemini 订阅异常",
+      "symptom": "Google AI 方案升级后未出现在 Gemini 应用",
+      "appliesTo": "个人 Google 账号的 Gemini Android 应用",
+      "possibleCause": "方案可能未在当前 Google 账号生效，或者应用选中了不同的账号。",
+      "steps": [
+        "先在 Google One 核对方案，并确认 Gemini 使用的是同一个个人 Google 账号。",
+        "在 Gemini 应用通过个人资料进入“设置 → 查看订阅”，核对列出的方案，不先重复购买。"
+      ],
+      "sources": [
+        {
+          "title": "Google：在 Gemini 应用中管理 Google AI 方案",
+          "url": "https://support.google.com/gemini/answer/14517446?co=GENIE.Platform%3DAndroid&hl=en"
+        }
+      ],
+      "escalation": {
+        "instruction": "Google One 已显示方案生效但 Gemini 仍无权益时，请通过 Google One 帮助联系支持。",
+        "title": "Google：Google One 权益与联系支持",
+        "url": "https://support.google.com/googleone/answer/9003266?co=GENIE.Platform%3DDesktop&hl=en"
+      },
+      "guide": {
+        "title": "到账确认与售后指南",
+        "url": "https://www.reisun.cn/ai/guides/arrival-support"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-gemini-upgrade-not-visible",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "gemini-upgrade-unavailable",
+      "category": "gemini",
+      "categoryLabel": "Gemini 订阅异常",
+      "symptom": "找不到要购买的 Google AI 方案升级入口",
+      "appliesTo": "Gemini 网页版个人 Google 账号；工作或学校账号另查组织设置",
+      "possibleCause": "部分方案受地区或年龄条件限制，且组织账号不走个人方案的同一流程。",
+      "steps": [
+        "核对当前 Google 账号是个人账号还是受管账号。",
+        "对照官方帮助确认该方案的适用地区与年龄，查看网页设置实际列出的选项，不改填资料或绕过限制。"
+      ],
+      "sources": [
+        {
+          "title": "Google：Gemini 网页版的方案与资格",
+          "url": "https://support.google.com/gemini/answer/14517446?hl=en-as"
+        }
+      ],
+      "escalation": {
+        "instruction": "受管账号请咨询管理员。个人账号符合条件但仍无入口时，可在 Gemini 帮助社区询问资格或入口问题，勿公开账号或订单信息。",
+        "title": "Google：Gemini 网页版的方案与资格",
+        "url": "https://support.google.com/gemini/answer/14517446?hl=en-as"
+      },
+      "guide": {
+        "title": "开通与续费指南",
+        "url": "https://www.reisun.cn/ai/guides/first-purchase-renewal"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-gemini-upgrade-unavailable",
+      "reviewedOn": "2026-12-24"
+    },
+    {
+      "id": "gemini-family-benefit",
+      "category": "gemini",
+      "categoryLabel": "Gemini 订阅异常",
+      "symptom": "家庭方案已开通，成员找不到某项 Gemini 权益",
+      "appliesTo": "通过家庭群组共享 Google AI Pro 权益",
+      "possibleCause": "家庭成员只能共享部分权益；也可能尚未启用共享，或该权益在当前账单地区不可用。",
+      "steps": [
+        "请家庭方案管理员核对共享状态，成员确认用的是已加入该家庭群组的账号。",
+        "在 Google One 的权益列表查看这项权益的共享和地区条件，不假设所有功能都能共享。"
+      ],
+      "sources": [
+        {
+          "title": "Google：Google One 家庭共享设置和权益",
+          "url": "https://support.google.com/googleone/answer/9004015?co=GENIE.Platform%3DDesktop&hl=en"
+        },
+        {
+          "title": "Google：Google One 权益与联系支持",
+          "url": "https://support.google.com/googleone/answer/9003266?co=GENIE.Platform%3DDesktop&hl=en"
+        }
+      ],
+      "escalation": {
+        "instruction": "确认权益在适用范围内仍不可见时，请由方案管理员联系 Google One 支持。",
+        "title": "Google：Google One 权益与联系支持",
+        "url": "https://support.google.com/googleone/answer/9003266?co=GENIE.Platform%3DDesktop&hl=en"
+      },
+      "guide": {
+        "title": "到账确认与售后指南",
+        "url": "https://www.reisun.cn/ai/guides/arrival-support"
+      },
+      "detailUrl": "https://www.reisun.cn/ai/troubleshoot#rule-gemini-family-benefit",
+      "reviewedOn": "2026-12-24"
+    }
+  ]
+}
