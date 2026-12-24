@@ -6,6 +6,17 @@ const { createPriceSource } = await import('../dist/source.js');
 const json = value => new Response(JSON.stringify(value), { headers: { 'content-type': 'application/json' } });
 const base = Date.parse('2026-12-24T12:00:00Z');
 
+test('unresponsive source is aborted and falls back without fabricating a fetch time', { timeout: 6500 }, async () => {
+  let aborted = 0;
+  const load = createPriceSource({ online: true, fetcher: async (_url, { signal }) => new Promise((_, reject) => {
+    signal.addEventListener('abort', () => { aborted++; reject(signal.reason); }, { once: true });
+  }) });
+  const result = await load();
+  assert.equal(aborted, 2);
+  assert.equal(result.mode, 'BUNDLED_FALLBACK');
+  assert.equal(result.acquiredAt, null);
+});
+
 test('offline source never fetches and identifies the real bundled data', async () => {
   let calls = 0;
   const load = createPriceSource({ online: false, fetcher: async () => { calls++; throw Error(); } });

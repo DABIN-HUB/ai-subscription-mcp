@@ -14,7 +14,27 @@ const cases = [
     assert.equal(x.items[0].steps.length, 2);
   }],
 ];
-for (const [name, args, check] of cases) test(name, () => withServer(async ({ call }) => check(await call(name, args))));
+for (const version of ['2025-11-25', '2026-07-28']) {
+  for (const [name, args, check] of cases) test(`${version}: ${name}`, () => withServer(async ({ call }) => check(await call(name, args)), version));
+}
+
+test('unknown IDs and invalid estimates do not produce price, diagnosis, or cost claims', () => withServer(async ({ rpc, call }) => {
+  for (const [name, args] of [
+    ['get_subscription_prices', { offerId: 'does-not-exist' }], ['get_price_history', { offerId: 'does-not-exist' }],
+    ['compare_plans', { offerIds: ['sc-01', 'does-not-exist'] }], ['get_purchase_guide', { slug: 'does-not-exist' }],
+    ['diagnose_subscription_error', { ruleId: 'does-not-exist' }],
+  ]) {
+    const { result } = await rpc('tools/call', { name, arguments: args });
+    assert.equal(result.isError, true);
+    assert.equal(result.structuredContent.status, 'NOT_FOUND');
+    assert.equal(result.structuredContent.items, undefined);
+  }
+  const invalid = await call('calculate_subscription_cost', { monthlyCny: '12.345', months: 3 });
+  assert.equal(invalid.status, 'INVALID_AMOUNT');
+  assert.equal(invalid.totalMinor, undefined);
+  const max = await call('calculate_subscription_cost', { monthlyCny: '1000000.00', months: 60 });
+  assert.equal(max.totalMinor, 6_000_000_000);
+}));
 
 test('catalog filters intersect stable product, plan, region, exact term and inclusive minor-unit bounds', () => withServer(async ({ call }) => {
   const filters = { product: 'chatgpt', plan: 'plus', region: 'PH', currency: 'CNY', minPriceMinor: 11024, maxPriceMinor: 11024, duration: { unit: 'MONTH', amount: 1 } };

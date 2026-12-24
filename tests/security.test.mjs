@@ -18,6 +18,9 @@ for (const version of ['2025-11-25', '2026-07-28']) {
       assert.equal(reply.error?.code, -32602);
     }
     for (const method of ['resources/list', 'prompts/list']) assert.equal((await rpc(method)).error?.code, -32601);
+    const oversized = await rpc('tools/call', { name: 'compare_plans', arguments: { offerIds: Array(40).fill('sc-01') } });
+    assert.equal(oversized.result?.isError, true);
+    assert.match(oversized.result.content[0].text, /maximum of 32 elements/);
     if (version === '2026-07-28') assert.equal((await rpc('subscriptions/listen', { tools: { listChanged: true } })).error?.code, -32603);
   }, version));
 }
