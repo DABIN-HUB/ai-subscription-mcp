@@ -1,0 +1,6 @@
+mcp_servers:
+  ai_subscription:
+    command: 'C:/Program Files/nodejs/node.exe'
+    args: ['C:/mcp/ai-subscription-mcp/dist/index.js']
+    env:
+      AI_SUBSCRIPTION_MCP_PUBLIC_DATA: '0'
