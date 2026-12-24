@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dabin-hub/ai-subscription-mcp",
+  "title": "StarCore AI Subscription MCP",
+  "description": "Read-only local stdio: reference prices, plan comparison, history, estimates, guides and diagnosis.",
+  "repository": { "url": "https://github.com/DABIN-HUB/ai-subscription-mcp", "source": "github" },
+  "websiteUrl": "https://github.com/DABIN-HUB/ai-subscription-mcp/tree/develop/mcp",
+  "version": "0.1.0"
+}

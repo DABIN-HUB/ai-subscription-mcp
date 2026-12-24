@@ -1,0 +1,8 @@
+[
+  { "name": "get_subscription_prices", "arguments": { "offerId": "sc-01" } },
+  { "name": "compare_plans", "arguments": { "offerIds": ["sc-01", "sc-03"] } },
+  { "name": "get_price_history", "arguments": { "offerId": "sc-01" } },
+  { "name": "calculate_subscription_cost", "arguments": { "monthlyCny": "12.34", "months": 3 } },
+  { "name": "get_purchase_guide", "arguments": { "slug": "first-purchase-renewal" } },
+  { "name": "diagnose_subscription_error", "arguments": { "ruleId": "card-declined" } }
+]
