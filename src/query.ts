@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Offer } from './tools.js';
+import type { Offer } from './source.js';
 
 export const id = z.string().max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 export const plans = {

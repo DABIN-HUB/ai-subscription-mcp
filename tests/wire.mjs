@@ -6,7 +6,7 @@ import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
 export async function withServer(run, version = '2025-11-25', args = [fileURLToPath(new URL('../dist/index.js', import.meta.url))], command = process.execPath) {
-  const child = spawn(command, args, { cwd: tmpdir(), stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
+  const child = spawn(command, args, { cwd: tmpdir(), env: { ...process.env, AI_SUBSCRIPTION_MCP_PUBLIC_DATA: '0' }, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
   const closed = once(child, 'close');
   const timer = setTimeout(() => child.kill(), 15000);
   const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
